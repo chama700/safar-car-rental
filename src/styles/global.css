@@ -1,0 +1,629 @@
+/* ==========================================================================
+   SAFAR — Grand Touring Maroc
+   Design tokens, reset, typography and shared primitives
+   ========================================================================== */
+
+:root {
+  /* Palette — "Nuit, Sable & Terre" */
+  --ink: #0c0b0a;
+  --ink-2: #131210;
+  --ink-3: #1b1916;
+  --ink-4: #26231f;
+  --ivory: #f4efe6;
+  --sand: #e9dfcd;
+  --sand-2: #dccfb6;
+  --sand-3: #c9b999;
+  --clay: #b5502e;
+  --clay-2: #cd6a43;
+  --brass: #c9a26b;
+  --brass-2: #e0c08f;
+  --majorelle: #3b4fd8;
+
+  --text: var(--ivory);
+  --text-dim: rgba(244, 239, 230, 0.64);
+  --text-faint: rgba(244, 239, 230, 0.4);
+  --line: rgba(244, 239, 230, 0.12);
+  --line-strong: rgba(244, 239, 230, 0.24);
+
+  --on-light: #17140f;
+  --on-light-dim: rgba(23, 20, 15, 0.62);
+  --line-light: rgba(23, 20, 15, 0.14);
+
+  /* Type */
+  /* Montserrat for display & labels, Open Sans for reading text */
+  --serif: 'Montserrat Variable', 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --sans: 'Open Sans Variable', 'Open Sans', ui-sans-serif, system-ui, sans-serif;
+  --mono: 'Montserrat Variable', 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 300;
+
+  --fs-mega: clamp(3.02rem, 9.72vw, 10.8rem);
+  --fs-display: clamp(2.3rem, 6.05vw, 6.48rem);
+  --fs-h1: clamp(1.87rem, 4.32vw, 4.5rem);
+  --fs-h2: clamp(1.58rem, 3.31vw, 3.42rem);
+  --fs-h3: clamp(1.31rem, 2.13vw, 2.13rem);
+  --fs-lead: clamp(1.05rem, 1.25vw, 1.25rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-micro: 0.6875rem;
+
+  /* Layout */
+  --gutter: clamp(16px, 4vw, 56px);
+  --maxw: 1600px;
+  --nav-h: 84px;
+  --section-y: clamp(96px, 14vw, 200px);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  --dur: 0.6s;
+
+  color-scheme: dark;
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  position: relative; /* framer-motion measures scroll offsets against this container */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+em,
+i {
+  font-style: normal;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+::selection {
+  background: var(--clay);
+  color: var(--ivory);
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--brass);
+  outline-offset: 3px;
+}
+
+/* Film grain — a static overlay that adds tactility to flat colour fields */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Typography ---------- */
+.serif {
+  font-family: var(--serif);
+  font-weight: var(--display-weight);
+  letter-spacing: -0.01em;
+}
+.italic {
+  font-style: normal;
+}
+.mono {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: var(--fs-micro);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75em;
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+.eyebrow--plain::before {
+  display: none;
+}
+
+.h-display {
+  font-family: var(--serif);
+  font-weight: var(--display-weight);
+  font-size: var(--fs-display);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+.h1 {
+  font-family: var(--serif);
+  font-weight: var(--display-weight);
+  font-size: var(--fs-h1);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.h2 {
+  font-family: var(--serif);
+  font-weight: var(--display-weight);
+  font-size: var(--fs-h2);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.h3 {
+  font-family: var(--serif);
+  font-weight: var(--display-weight);
+  font-size: var(--fs-h3);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+.lead {
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+  color: var(--text-dim);
+  max-width: 44ch;
+}
+.dim {
+  color: var(--text-dim);
+}
+.accent {
+  color: var(--brass);
+}
+.clay {
+  color: var(--clay-2);
+}
+
+/* ---------- Layout ---------- */
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  position: relative;
+  padding-block: var(--section-y);
+}
+
+.theme-light {
+  --text: var(--on-light);
+  --text-dim: var(--on-light-dim);
+  --text-faint: rgba(23, 20, 15, 0.4);
+  --line: var(--line-light);
+  --line-strong: rgba(23, 20, 15, 0.28);
+  background: var(--sand);
+  color: var(--on-light);
+  color-scheme: light;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: -60px;
+  z-index: 10000;
+  padding: 12px 18px;
+  background: var(--ivory);
+  color: var(--ink);
+  font-size: var(--fs-small);
+  transition: top 0.3s var(--ease-out);
+}
+.skip-link:focus {
+  top: 16px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  --btn-bg: var(--ivory);
+  --btn-fg: var(--ink);
+  --btn-fill: var(--clay);
+  --btn-fill-fg: var(--ivory);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: 56px;
+  padding: 0 28px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  transition: color 0.5s var(--ease-out), border-color 0.4s, transform 0.4s var(--ease-out);
+}
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--btn-fill);
+  transform: translateY(101%);
+  transition: transform 0.55s var(--ease-out);
+}
+.btn:hover::before,
+.btn:focus-visible::before {
+  transform: translateY(0);
+}
+.btn:hover,
+.btn:focus-visible {
+  color: var(--btn-fill-fg);
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn[disabled] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--text);
+  --btn-fill: var(--ivory);
+  --btn-fill-fg: var(--ink);
+  border-color: var(--line-strong);
+}
+.theme-light .btn--ghost {
+  --btn-fill: var(--ink);
+  --btn-fill-fg: var(--ivory);
+}
+.btn--clay {
+  --btn-bg: var(--clay);
+  --btn-fg: var(--ivory);
+  --btn-fill: var(--ivory);
+  --btn-fill-fg: var(--ink);
+}
+.btn--dark {
+  --btn-bg: var(--ink);
+  --btn-fg: var(--ivory);
+  --btn-fill: var(--clay);
+  --btn-fill-fg: var(--ivory);
+}
+.btn--block {
+  width: 100%;
+}
+.btn--sm {
+  height: 44px;
+  padding: 0 20px;
+  font-size: 0.75rem;
+}
+
+.btn__label {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.2;
+}
+.btn__label span {
+  display: block;
+  transition: transform 0.55s var(--ease-out);
+}
+.btn__label span + span {
+  position: absolute;
+  inset: 0;
+  transform: translateY(110%);
+}
+.btn:hover .btn__label span:first-child,
+.btn:focus-visible .btn__label span:first-child {
+  transform: translateY(-110%);
+}
+.btn:hover .btn__label span + span,
+.btn:focus-visible .btn__label span + span {
+  transform: translateY(0);
+}
+.btn__arrow {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.55s var(--ease-out);
+}
+.btn:hover .btn__arrow {
+  transform: translateX(4px);
+}
+
+/* Text link with sweeping underline */
+.link {
+  font-family: var(--mono);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 4px;
+  font-size: 0.8125rem;
+  font-weight: 560;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform-origin: right;
+  transform: scaleX(0.35);
+  transition: transform 0.6s var(--ease-out);
+}
+.link:hover::after,
+.link:focus-visible::after {
+  transform-origin: left;
+  transform: scaleX(1);
+}
+.link svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.5s var(--ease-out);
+}
+.link:hover svg {
+  transform: translateX(4px);
+}
+
+/* ---------- Form controls ---------- */
+.field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.field__label {
+  font-weight: 500;
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.field__input {
+  width: 100%;
+  height: 54px;
+  padding: 0 16px;
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  font-size: 1rem;
+  transition: border-color 0.3s, background 0.3s;
+  appearance: none;
+}
+textarea.field__input {
+  height: auto;
+  min-height: 140px;
+  padding: 14px 16px;
+  resize: vertical;
+}
+.field__input::placeholder {
+  color: var(--text-faint);
+}
+.field__input:hover {
+  border-color: var(--text-dim);
+}
+.field__input:focus {
+  outline: none;
+  border-color: var(--brass);
+  background: rgba(201, 162, 107, 0.05);
+}
+.field__input[aria-invalid='true'] {
+  border-color: var(--clay-2);
+}
+.field__error {
+  font-size: 0.8125rem;
+  color: var(--clay-2);
+}
+.theme-light .field__error {
+  color: var(--clay);
+}
+
+.checkbox {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  cursor: pointer;
+}
+.checkbox input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.checkbox__box {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border: 1px solid var(--line-strong);
+  display: grid;
+  place-items: center;
+  transition: background 0.3s, border-color 0.3s;
+}
+.checkbox__box svg {
+  width: 12px;
+  height: 12px;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.25s, transform 0.35s var(--ease-out);
+}
+.checkbox input:checked + .checkbox__box {
+  background: var(--clay);
+  border-color: var(--clay);
+}
+.checkbox input:checked + .checkbox__box svg {
+  opacity: 1;
+  transform: scale(1);
+}
+.checkbox input:focus-visible + .checkbox__box {
+  outline: 1.5px solid var(--brass);
+  outline-offset: 3px;
+}
+
+/* ---------- Media ---------- */
+.media {
+  position: relative;
+  overflow: hidden;
+  background: var(--ink-3);
+}
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.img-fade {
+  opacity: 0;
+  transition: opacity 0.9s var(--ease-out);
+}
+.img-fade.is-loaded {
+  opacity: 1;
+}
+
+/* ---------- Misc ---------- */
+.rule {
+  height: 1px;
+  background: var(--line);
+  border: 0;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.split-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.split-line > span {
+  display: inline-block;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Accent words: colour only, never italic */
+.h-display em,
+.h1 em,
+.h2 em,
+.h3 em,
+.serif em,
+em.serif {
+  font-weight: var(--display-weight);
+}

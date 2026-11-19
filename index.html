@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>SAFAR — Grand Touring Maroc</title>
+    <meta
+      name="description"
+      content="SAFAR is a private collection of exceptional automobiles in Morocco — delivered to your riad, villa or runway in Casablanca, Marrakech, Rabat, Tangier, Agadir and Fes."
+    />
+    <meta name="theme-color" content="#0c0b0a" />
+    <meta property="og:title" content="SAFAR — Grand Touring Maroc" />
+    <meta property="og:description" content="Drive Morocco, beautifully. Premium car rental from the Atlantic coast to the Sahara." />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://images.unsplash.com/photo-1732624697703-c5b0d3110cb4?auto=format&fit=crop&w=1200&h=630&q=80"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+    <script>
+      // Preload the hero photograph only on the homepage, where it is the LCP element.
+      if (location.pathname === '/') {
+        var u = 'https://images.unsplash.com/photo-1732624697703-c5b0d3110cb4?auto=format&fit=crop&w='
+        var q = '&q=80'
+        var l = document.createElement('link')
+        l.rel = 'preload'
+        l.as = 'image'
+        l.href = u + '1920' + q
+        l.setAttribute('imagesrcset', [768, 1080, 1440, 1920, 2560].map(function (w) { return u + w + q + ' ' + w + 'w' }).join(', '))
+        l.setAttribute('imagesizes', '100vw')
+        l.setAttribute('fetchpriority', 'high')
+        document.head.appendChild(l)
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>SAFAR requires JavaScript to display the experience.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
