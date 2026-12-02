@@ -2,6 +2,11 @@
 
 # SAFAR — Grand Touring Maroc
 
+> **© 2026 Chaymae Belamkadem (CraftCode) — All rights reserved.**
+> This code is shared for portfolio viewing only. Copying, reuse, modification or redistribution is not permitted without written permission — see [LICENSE](LICENSE).
+> Live demo: https://safar-car-rental.netlify.app · Portfolio: https://chaymae-bela-portfolio.netlify.app
+
+
 A premium car-rental experience for a **fictional** Moroccan brand, built as a portfolio showcase.
 
 > *Safar* (سفر) — Arabic for *journey*.
